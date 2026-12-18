@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>纸间礼铺｜文创礼品商城</title>
+<link rel="stylesheet" href="style.css">
+<style>
+:root{
+  --ink:#1a1a1a;
+  --muted:#6f6f6f;
+  --line:#dcdcd4;
+  --paper:#fafaf8;
+  --stone:#f0ede8;
+  --mist:#e8ede8;
+  --accent:#3d52a0;
+}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:Inter,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,.brand{font-family:Georgia,"Songti SC","SimSun",serif;font-weight:600}
+.page{padding-bottom:38px}
+.topbar{height:78px;border-bottom:1px solid var(--line);gap:16px}
+.brand{color:var(--ink);font-size:20px;letter-spacing:.3px;display:flex;align-items:baseline;gap:12px}
+.brand small{display:inline;color:var(--muted);font-family:Inter,"Helvetica Neue",Arial,sans-serif;font-size:9px;letter-spacing:2px;border:0;padding:0;font-weight:400}
+.top-note{color:var(--muted);font-size:12px}
+.cart-link{padding:8px 0;background:none;border-radius:0;color:var(--ink);font-size:12px;text-decoration:none;border-bottom:1px solid var(--line)}
+.cart-link:hover{color:var(--accent);border-bottom-color:var(--accent)}
+.cart-link b{font-weight:600;margin-left:5px;color:var(--accent)}
+.hero{background:var(--stone);border-radius:0;border:1px solid var(--line);padding:36px 40px;box-shadow:none}
+.hero h1{font-size:27px;color:var(--ink);letter-spacing:.5px;margin:0 0 10px}
+.hero-text{color:var(--muted);font-size:13px;line-height:1.8;max-width:480px}
+.hero-link{display:inline-block;margin-top:10px;padding:10px 20px;border-radius:0;background:var(--accent);color:#fff;text-decoration:none;font-size:12px}
+.hero-link:hover{background:#2f4190;color:#fff}
+.hero-icon{font-size:60px;padding-right:20px;filter:none}
+.eyebrow{color:var(--accent);font-size:9px;font-weight:500;letter-spacing:2px;margin:0 0 8px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:0;padding:22px;box-shadow:none}
+h2{font-size:17px;letter-spacing:.3px;margin:0 0 14px}
+.clock-order-grid{align-items:stretch}
+.clock-panel{display:flex;flex-direction:column;justify-content:center;gap:12px;text-align:center}
+.clock-panel .eyebrow,.clock-panel h2{margin:0}
+.clock{border:1px solid var(--ink);border-radius:50%;background:#fff;box-shadow:none;width:200px;height:200px;margin:4px auto}
+.clock:before{content:none}
+.num{color:var(--ink);font-size:12px}
+.hand.hour,.hand.minute{background:var(--ink)}
+.hand.second{background:var(--accent)}
+.pin{background:var(--accent);border-color:#fff}
+.digital{color:var(--ink);font-size:23px;letter-spacing:2px;font-weight:600}
+.date{color:var(--muted);font-size:11px}
+.time-rule{background:var(--stone);color:var(--ink);border:1px solid var(--line);border-radius:0;padding:10px;font-size:11px}
+.cart-items{color:var(--muted);font-size:12px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.cart-row{grid-template-columns:1fr auto auto;border-bottom-color:var(--line)}
+.cart-row p{color:var(--ink)}
+.cart-row b{color:var(--ink);font-weight:600}
+.cart-row input{background:#fff;color:var(--muted);border:1px solid var(--line);border-radius:0;padding:5px 9px;font-size:11px}
+.cart-row input:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.summary{background:var(--paper);border-radius:0;border:1px solid var(--line);padding:12px 14px}
+.summary p{color:var(--muted);font-size:12px}
+.summary b{color:var(--ink);font-size:12px;font-weight:500}
+.summary .pay-total{border-top:1px solid var(--ink);margin-top:8px;padding-top:12px}
+.summary .pay-total p{color:var(--ink);font-size:13px;font-weight:600}
+.summary .pay-total b{color:var(--accent);font-size:20px;font-weight:600}
+.checkout-btn{width:100%;margin-top:14px;padding:12px;border:0;border-radius:0;background:var(--accent);color:#fff;font-size:13px;font-weight:600;letter-spacing:.5px;cursor:pointer}
+.checkout-btn:hover{background:#2f4190}
+.message{background:var(--stone);border-radius:0;color:var(--muted);font-size:11px;padding:10px 12px;min-height:34px;margin-top:12px}
+.goods-heading{margin:32px 0 14px}
+.goods-heading h2{margin:0 0 5px;font-size:20px}
+.goods-heading p{color:var(--muted);font-size:11px}
+.goods-grid{gap:16px}
+.goods-card{background:#fff;border:1px solid var(--line);border-radius:0;padding:14px;box-shadow:none;transition:border-color .2s}
+.goods-card:hover{border-color:var(--accent)}
+.goods-picture{height:200px;border-radius:0;background:#f3e9df;position:relative;display:grid;place-items:center;overflow:hidden}
+.goods-picture img{width:100%;height:100%;object-fit:contain;display:block}
+.goods-picture i{display:none}
+.goods-card h3{font-size:15px;margin:14px 2px 6px}
+.goods-desc{color:var(--muted);font-size:11px;line-height:1.6;margin:0 2px}
+.goods-price{color:var(--accent);font-size:19px;font-weight:600;margin:10px 2px}
+.goods-card input{width:100%;border:0;border-radius:0;padding:11px;background:var(--ink);color:#fff;font-size:12px;cursor:pointer}
+.goods-card input:hover{background:var(--accent)}
+.rules{margin-top:24px}
+.rules h2{margin-bottom:14px}
+.rules-grid{gap:12px}
+.rules-grid div{background:var(--paper);border:1px solid var(--line);border-radius:0;padding:14px}
+.rules-grid b{color:var(--accent);font-size:11px;font-weight:600;margin-bottom:6px}
+.rules-grid p{color:var(--muted);font-size:11px;line-height:1.75}
+.note{font-size:11px;color:var(--muted);line-height:1.7;margin:14px 0 0;border-top:1px solid var(--line);padding-top:12px}
+.footer{text-align:center;color:var(--muted);font-size:10px;letter-spacing:.5px;border-top:1px solid var(--line);margin-top:26px;padding-top:18px}
+@media(max-width:800px){.clock-order-grid{grid-template-columns:1fr}.goods-grid{grid-template-columns:repeat(2,1fr)}.rules-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.page{padding:0 12px 28px}.top-note{display:none}.hero{padding:24px}.hero h1{font-size:23px}.hero-icon{font-size:42px;padding:0}.panel{padding:16px}.goods-grid{grid-template-columns:1fr}.goods-picture{height:180px}.goods-heading{flex-direction:column;align-items:start;gap:6px}}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="topbar">
+    <div class="brand" id="brandName">纸间礼铺 <small>CULTURE &amp; GIFTS</small></div>
+    <div class="top-note">为书桌与生活，挑选称手的小物</div>
+    <a class="cart-link" href="#cartArea">购物车 <b id="cartCount">0</b></a>
+  </div>
+  <div class="hero">
+    <div><p class="eyebrow">STATIONERY &amp; GIFTS</p><h1 id="heroTitle">书桌与日常，认真挑选的小物</h1>
+    <p class="hero-text" id="heroText">手账本、书写工具与礼品。三件常用好物，按用途挑选。</p>
+    <a class="hero-link" href="#goodsArea">查看商品</a></div><div class="hero-icon">🎁</div>
+  </div>
+
+  <div class="clock-order-grid">
+    <div class="panel clock-panel">
+      <p class="eyebrow">CURRENT TIME</p><h2>当前时间</h2>
+      <div class="clock">
+        <i class="num n12">12</i><i class="num n1">1</i><i class="num n2">2</i><i class="num n3">3</i>
+        <i class="num n4">4</i><i class="num n5">5</i><i class="num n6">6</i><i class="num n7">7</i>
+        <i class="num n8">8</i><i class="num n9">9</i><i class="num n10">10</i><i class="num n11">11</i>
+        <i class="hand hour" id="hourHand"></i><i class="hand minute" id="minuteHand"></i>
+        <i class="hand second" id="secondHand"></i><i class="pin"></i>
+      </div>
+      <div class="digital" id="digitalTime">00:00:00</div>
+      <div class="date" id="dateText">正在获取日期</div>
+      <div class="time-rule" id="timeRule">正在判断优惠时段</div>
+    </div>
+    <div class="panel order-panel" id="cartArea">
+      <p class="eyebrow">ORDER SUMMARY</p><h2>购物车</h2>
+      <div id="cartItems" class="cart-items">请先选择商品。</div>
+      <div class="summary">
+        <div><p>商品总额</p><b id="goodsTotal">¥0.00</b></div>
+        <div><p>配送费用</p><b id="deliveryFee">¥0.00</b></div>
+        <div><p>金额优惠</p><b id="amountDiscount">-¥0.00</b></div>
+        <div><p>时间优惠</p><b id="timeDiscount">-¥0.00</b></div>
+        <div class="pay-total"><p>最终应付</p><b id="finalTotal">¥0.00</b></div>
+      </div>
+      <input type="button" class="checkout-btn" value="确认结算" onclick="checkout()">
+      <div id="checkoutMessage" class="message">选择商品后即可结算。</div>
+    </div>
+  </div>
+
+  <div class="goods-heading" id="goodsArea"><div><h2>全部商品</h2><p>三件 · 手账本 / 钢笔 / 礼盒</p></div></div>
+  <div class="goods-grid">
+    <div class="goods-card">
+      <div class="goods-picture"><img src="images/notebook.png" alt="手账本"><i>精选商品 01</i></div>
+      <h3 id="goodsName0">手账本</h3><p class="goods-desc">A5 · 空白内页 · 日常记录</p>
+      <div class="goods-price">¥<span id="goodsPrice0">39.00</span></div>
+      <input type="button" value="加入购物车" onclick="addToCart(0)">
+    </div>
+    <div class="goods-card">
+      <div class="goods-picture"><img src="images/pen.png" alt="金属钢笔"><i>精选商品 02</i></div>
+      <h3 id="goodsName1">金属钢笔</h3><p class="goods-desc">0.5mm · 金属笔尖 · 顺滑书写</p>
+      <div class="goods-price">¥<span id="goodsPrice1">45.00</span></div>
+      <input type="button" value="加入购物车" onclick="addToCart(1)">
+    </div>
+    <div class="goods-card">
+      <div class="goods-picture"><img src="images/giftbox.png" alt="文创礼盒"><i>精选商品 03</i></div>
+      <h3 id="goodsName2">文创礼盒</h3><p class="goods-desc">明信片与贴纸 · 礼品装</p>
+      <div class="goods-price">¥<span id="goodsPrice2">69.00</span></div>
+      <input type="button" value="加入购物车" onclick="addToCart(2)">
+    </div>
+  </div>
+
+  <div class="rules panel"><h2>优惠与时间</h2>
+    <div class="rules-grid">
+      <div><b>金额优惠</b><p id="amountRuleText">不足59元不收配送；59–99元加收6元配送；满99元立减10元。</p></div>
+      <div><b>时间优惠</b><p id="timeRuleText">11:30–13:30 减4元；18:30–21:30 减6元。</p></div>
+      <div><b>结算说明</b><p>最终应付＝商品总额＋配送费－金额优惠－时间优惠，两项优惠可叠加。</p></div>
+    </div>
+    <p class="note">主题与优惠时段按学号末位 9 设定；页面为课堂练习，不涉及真实交易。</p>
+  </div>
+  <div class="footer">© 2026 纸间礼铺 · 课堂练习作品</div>
+</div>
+
+<script>
+var shopName = "纸间礼铺";
+var goods = [
+    {name:"手账本", price:39.00},
+    {name:"金属钢笔", price:45.00},
+    {name:"文创礼盒", price:69.00}
+];
+
+var lunchStart = 11 * 60 + 30;
+var lunchEnd = 13 * 60 + 30;
+var lunchOff = 4;
+var eveningStart = 18 * 60 + 30;
+var eveningEnd = 21 * 60 + 30;
+var eveningOff = 6;
+
+var cart = [0, 0, 0];
+
+function addToCart(index) {
+    cart[index] = cart[index] + 1;
+    showCart();
+}
+
+function showCart() {
+    var goodsTotal = 0;
+    var count = 0;
+    var cartText = "";
+
+    for (var i = 0; i < goods.length; i++) {
+        if (cart[i] > 0) {
+            var itemTotal = goods[i].price * cart[i];
+            goodsTotal = goodsTotal + itemTotal;
+            count = count + cart[i];
+            cartText = cartText + "<div class='cart-row'>" +
+                "<p>" + goods[i].name + " × " + cart[i] + "</p>" +
+                "<b>¥" + itemTotal.toFixed(2) + "</b>" +
+                "<input type='button' value='移除1件' onclick='removeItem(" + i + ")'>" +
+                "</div>";
+        }
+    }
+
+    if (count == 0) {
+        cartText = "请先选择商品。";
+    }
+
+    document.getElementById("cartItems").innerHTML = cartText;
+    document.getElementById("cartCount").innerHTML = count;
+    document.getElementById("goodsTotal").innerHTML = "¥" + goodsTotal.toFixed(2);
+    calculateOrder(goodsTotal);
+}
+
+function removeItem(index) {
+    if (cart[index] > 0) {
+        cart[index] = cart[index] - 1;
+    }
+    showCart();
+}
+
+function calculateOrder(price) {
+    var delivery = 0;
+    var amountOff = 0;
+    var timeOff = 0;
+
+    if (price < 59) {
+        delivery = 0;
+        amountOff = 0;
+    }
+    else if (price < 99) {
+        delivery = 6;
+        amountOff = 0;
+    }
+    else {
+        delivery = 0;
+        amountOff = 10;
+    }
+
+    var now = new Date();
+    var currentMinutes = now.getHours() * 60 + now.getMinutes();
+
+    if (currentMinutes >= lunchStart && currentMinutes < lunchEnd) {
+        timeOff = lunchOff;
+    }
+    else if (currentMinutes >= eveningStart && currentMinutes < eveningEnd) {
+        timeOff = eveningOff;
+    }
+
+    var finalPrice = price + delivery - amountOff - timeOff;
+    if (finalPrice < 0) {
+        finalPrice = 0;
+    }
+
+    document.getElementById("deliveryFee").innerHTML = "¥" + delivery.toFixed(2);
+    document.getElementById("amountDiscount").innerHTML = "-¥" + amountOff.toFixed(2);
+    document.getElementById("timeDiscount").innerHTML = "-¥" + timeOff.toFixed(2);
+    document.getElementById("finalTotal").innerHTML = "¥" + finalPrice.toFixed(2);
+}
+
+function checkout() {
+    var count = 0;
+    for (var i = 0; i < cart.length; i++) {
+        count = count + cart[i];
+    }
+    if (count == 0) {
+        document.getElementById("checkoutMessage").innerHTML = "购物车为空，请先选择商品。";
+    }
+    else {
+        document.getElementById("checkoutMessage").innerHTML =
+            "订单已生成（课堂模拟），共选择 " + count + " 件商品，应付 " +
+            document.getElementById("finalTotal").innerHTML + "。";
+    }
+}
+
+function showTime() {
+    var now = new Date();
+    var year = now.getFullYear();
+    var month = now.getMonth() + 1;
+    var day = now.getDate();
+    var hour = now.getHours();
+    var minute = now.getMinutes();
+    var second = now.getSeconds();
+
+    var timeText = String(hour).padStart(2,"0") + ":" +
+                   String(minute).padStart(2,"0") + ":" +
+                   String(second).padStart(2,"0");
+    document.getElementById("digitalTime").innerHTML = timeText;
+    document.getElementById("dateText").innerHTML =
+        year + "年" + month + "月" + day + "日";
+
+    var hourAngle = (hour % 12) * 30 + minute * 0.5;
+    var minuteAngle = minute * 6 + second * 0.1;
+    var secondAngle = second * 6;
+    document.getElementById("hourHand").style.transform =
+        "translateX(-50%) rotate(" + hourAngle + "deg)";
+    document.getElementById("minuteHand").style.transform =
+        "translateX(-50%) rotate(" + minuteAngle + "deg)";
+    document.getElementById("secondHand").style.transform =
+        "translateX(-50%) rotate(" + secondAngle + "deg)";
+
+    var currentMinutes = hour * 60 + minute;
+    if (currentMinutes >= lunchStart && currentMinutes < lunchEnd) {
+        document.getElementById("timeRule").innerHTML =
+            "午间优惠中：当前下单减 " + lunchOff + " 元";
+    }
+    else if (currentMinutes >= eveningStart && currentMinutes < eveningEnd) {
+        document.getElementById("timeRule").innerHTML =
+            "晚间优惠中：当前下单减 " + eveningOff + " 元";
+    }
+    else {
+        document.getElementById("timeRule").innerHTML = "当前不在本店时间优惠时段";
+    }
+    showCart();
+}
+
+showCart();
+showTime();
+setInterval(showTime, 1000);
+</script>
+</body>
+</html>
